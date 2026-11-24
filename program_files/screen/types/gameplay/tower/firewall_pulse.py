@@ -11,7 +11,10 @@ from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class FirewallPulse(Tower):
-    """Attack one enemy within the tower's range."""
+    """
+    Tower which attacks one enemy within the tower's range at average
+    speed and average cooldown.
+    """
 
     NAME: ClassVar[str] = "FIREWALL_PULSE"
     COST: ClassVar[int] = 100

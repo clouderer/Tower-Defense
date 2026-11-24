@@ -32,7 +32,7 @@ class GameMap:
         self.tower_positions = tower_positions
 
 
-# Enemy path points for the Neon Grid map.
+# Hardcoded enemy path points for the Neon Grid map.
 NEON_GRID_PATH = (
     (1, 176),
     (26, 176),
@@ -57,6 +57,7 @@ NEON_GRID_PATH = (
     (526, 201),
 )
 
+# Hardcoded tower positions for the Neon Grid map.
 NEON_GRID_TOWER_POSITIONS = (
     (51, 101),
     (76, 101),

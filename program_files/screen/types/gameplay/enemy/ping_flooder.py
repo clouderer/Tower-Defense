@@ -13,7 +13,7 @@ from program_files.screen.types.gameplay.enemy.enemy import (
 
 class PingFlooder(Enemy):
     """
-    Provide the stats and images for the fast enemy with low health.
+    The fast enemy archetype with low health and no special powers.
     """
 
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (

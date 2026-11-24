@@ -15,6 +15,7 @@ MAX_ENEMY_SPAWNING = 5
 
 # Each wave lists the enemy classes and how many enemies to spawn.
 # Trojan Files create additional spawnlings during the wave.
+# @generated fully ChatGPT 6.1 Sol: Enemy types and amounts were tweaked
 WAVE_COMPOSITIONS: tuple[tuple[tuple[type[Enemy], int], ...], ...] = (
     ((Glitchworm, 2),),
     ((Glitchworm, 3),),
@@ -56,6 +57,7 @@ def get_wave_spawns(wave_number: int) -> list[tuple[type[Enemy], int]]:
             f"wave_number must be between 1 and {len(WAVE_COMPOSITIONS)}"
         )
 
+    # Note: The enemy levels are configured to change in set intervals.
     enemy_level = min(
         ((wave_number - 1) // WAVES_PER_ENEMY_LEVEL) + 1,
         MAX_ENEMY_LEVEL,
@@ -69,6 +71,7 @@ def get_wave_spawns(wave_number: int) -> list[tuple[type[Enemy], int]]:
     enemy_index = 0
     enemy_count = sum(count for _, count in composition)
 
+    # The enemy types spawn interchangably in count of 5
     while enemy_index < enemy_count:
         for type_index in range(len(composition)):
             enemy_type, count = composition[type_index]

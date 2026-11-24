@@ -4,7 +4,6 @@ import math
 from pathlib import Path
 from typing import ClassVar
 
-
 import pygame
 
 from program_files.screen.types.gameplay.enemy.enemy import Enemy
@@ -14,12 +13,17 @@ from program_files.ui.sprite import Sprite
 
 
 class ClockThrottler(Tower):
-    """Damage all enemies within the tower's range."""
+    """
+    Tower which damages all enemies within the tower's range
+    at high speeds with low damage.
+    """
     NAME: ClassVar[str] = "CLOCK_THROTTLER"
     COST: ClassVar[int] = 350
+
     PULSE_IDLE_ALPHA: ClassVar[int] = 35
     PULSE_ACTIVE_ALPHA: ClassVar[int] = 160
     PULSE_FADE_SPEED: ClassVar[int] = 300
+
     UPGRADE_LEVELS: ClassVar[tuple[TowerLevel, ...]] = (
         TowerLevel(90, 2, 400, 175),
         TowerLevel(105, 3, 350, 550),
@@ -35,6 +39,8 @@ class ClockThrottler(Tower):
         CLOCK_ASSET_DIR / "clock_throttler_level_3_120px_sheet.png",
     )
 
+    PLACEMENT_OFFSET: ClassVar[int] = 3
+
     def __init__(self, tower_slot: "TowerSlot") -> None:
         """
         Load tower images and create the list of enemies within range.
@@ -45,8 +51,8 @@ class ClockThrottler(Tower):
             self.CLOCK_ASSET_DIR / "clock.png")
 
         center_x, center_y = tower_slot.rect.center
-        self.offset_center = (center_x, center_y - 3)
-        self.rect = self.get_rect(center=self.offset_center)
+        offset_center = (center_x, center_y - self.PLACEMENT_OFFSET)
+        self.rect = self.get_rect(center=offset_center)
 
         self.overlay_img = pygame.image.load(
             self.CLOCK_ASSET_DIR / "clock_overlay.png")

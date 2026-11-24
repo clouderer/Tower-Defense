@@ -9,7 +9,10 @@ from program_files.ui.sprite import Sprite
 
 
 class TrojanFile(Enemy):
-    """Spawn Leaked Files while moving along the route."""
+    """
+    The spawn enemy archetype - average in health and speed
+    with a special ability to spawn spawnlings.
+    """
 
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (
         EnemyLevel(125, 16, 18),
@@ -47,6 +50,8 @@ class TrojanFile(Enemy):
     ) -> None:
         """
         Load directional animations and prepare the spawnling timer.
+
+        Note: Can only spawn a certain amount of spawnlings.
         """
         super().__init__(path, level)
         self.direction_sprites = {

@@ -11,7 +11,10 @@ from program_files.ui.sprite import Sprite
 
 
 class KernelPanic(Enemy):
-    """Move slowly and reduce incoming damage during each shield."""
+    """
+    The boss archetype - slow, with very high durability and a shield
+    as a special power.
+    """
 
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (
         EnemyLevel(20000, 6, 500),
@@ -31,6 +34,9 @@ class KernelPanic(Enemy):
         "right": BOSS_ASSET_DIR / "right_sprite.png",
     }
 
+    HEALTH_BAR_HEIGHT: ClassVar[int] = 5
+    HEALTH_BAR_WIDTH: ClassVar[int] = 44
+
     def __init__(
         self,
         path: tuple[tuple[float, float], ...],
@@ -39,16 +45,27 @@ class KernelPanic(Enemy):
         """Load the boss animations and start its shield timer."""
         super().__init__(path, level)
         self.ability_time = 0.0
-        self.health_bar = pygame.Surface((44, 5), pygame.SRCALPHA)
+        self.health_bar = pygame.Surface(
+            (self.HEALTH_BAR_WIDTH, self.HEALTH_BAR_HEIGHT),
+            pygame.SRCALPHA
+        )
         self.health_bar.set_alpha(self.HEALTH_BAR_ALPHA)
 
         self.direction_sprites = {
-            direction: Sprite(image=sprite_path, x_cnt=4, y_cnt=4)
+            direction: Sprite(
+                image=sprite_path,
+                x_cnt=4,
+                y_cnt=4
+            )
             for direction, sprite_path in self.DIRECTION_SPRITES.items()
         }
+
+        # The boss's sprite is deliberately larger and requires
+        # offsetting.
         sprite_height = max(
             sprite.rect.height for sprite in self.direction_sprites.values()
         )
+
         self.height = sprite_height // 2 + 6
         self.update_direction_sprite()
 

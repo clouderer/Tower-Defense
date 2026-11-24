@@ -9,7 +9,10 @@ from program_files.ui.sprite import Sprite
 
 
 class Glitchworm(Enemy):
-    """Provide the health, speed, and sprites for the basic enemy."""
+    """
+    The basic enemy archetype - average speed and health with no
+    special powers.
+    """
 
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (
         EnemyLevel(55, 25, 10),
@@ -50,4 +53,5 @@ class Glitchworm(Enemy):
             )
             for direction, sprite_path in self.DIRECTION_SPRITES.items()
         }
+
         self.update_direction_sprite()

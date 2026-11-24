@@ -12,7 +12,7 @@ from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class ProxyBeam(Tower):
-    """Attack one enemy at long range."""
+    """Tower with a long range attack at a slow cooldown rate."""
 
     NAME: ClassVar[str] = "PROXY_BEAM"
     COST: ClassVar[int] = 250

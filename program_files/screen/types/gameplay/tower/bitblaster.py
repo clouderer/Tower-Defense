@@ -3,7 +3,6 @@
 from pathlib import Path
 from typing import ClassVar
 
-
 import pygame
 
 from program_files.path_finder import get_project_root as project_root
@@ -11,7 +10,7 @@ from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class BitBlaster(Tower):
-    """Attack quickly at short range."""
+    """Tower with quick attacks at a short range."""
     NAME: ClassVar[str] = "BIT_BLASTER"
     COST: ClassVar[int] = 120
     UPGRADE_LEVELS: ClassVar[tuple[TowerLevel, ...]] = (

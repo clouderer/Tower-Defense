@@ -12,7 +12,8 @@ from program_files.screen.types.gameplay.enemy.enemy import (
 
 
 class LeakedFile(Enemy):
-    """Provide the stats and image for a Trojan File's spawnling."""
+    """The spawner enemy archetypes spawnling - high speed, low health
+    with no special powers."""
 
     # Spawnlings give no money so a surviving Trojan cannot fund towers.
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (

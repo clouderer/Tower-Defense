@@ -14,12 +14,16 @@ from program_files.screen.types.gameplay.cpu import CPU
 from program_files.screen.types.gameplay.enemy.enemy import Enemy
 from program_files.screen.types.gameplay.enemy.leaked_file import LeakedFile
 from program_files.screen.types.gameplay.enemy.trojan_file import TrojanFile
-from program_files.screen.types.gameplay.enemy.wave_config import get_wave_spawns
-from program_files.screen.types.gameplay.tower.bitblaster import BitBlaster
-from program_files.screen.types.gameplay.tower.clock_throttler import ClockThrottler
-from program_files.screen.types.gameplay.tower.firewall_pulse import FirewallPulse
-from program_files.screen.types.gameplay.tower.proxy_beam import ProxyBeam
-from program_files.screen.types.gameplay.tower.tower import Tower
+from program_files.screen.types.gameplay.enemy.wave_config import (
+    get_wave_spawns,
+)
+from program_files.screen.types.gameplay.tower import (
+    BitBlaster,
+    ClockThrottler,
+    FirewallPulse,
+    ProxyBeam,
+    Tower,
+)
 from program_files.screen.types.gameplay.tower_slot.tower_slot import TowerSlot
 from program_files.ui.button import Button
 from program_files.ui.text_object import TextObject

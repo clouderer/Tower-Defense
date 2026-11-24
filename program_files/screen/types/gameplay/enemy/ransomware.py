@@ -10,7 +10,8 @@ from program_files.ui.sprite import Sprite
 
 class Ransomware(Enemy):
     """
-    Provide the health, speed, and sprites for the slow tank enemy.
+    The tank enemy archetype: high health, low speed, and no other
+    abilities.
     """
 
     LEVELS: ClassVar[tuple[EnemyLevel, ...]] = (
