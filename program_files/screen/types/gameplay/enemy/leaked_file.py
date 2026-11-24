@@ -3,7 +3,12 @@
 from pathlib import Path
 from typing import ClassVar
 
-from .enemy import Enemy, EnemyImageSprite, EnemyLevel
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.enemy import (
+    Enemy,
+    EnemyImageSprite,
+    EnemyLevel,
+)
 
 
 class LeakedFile(Enemy):
@@ -20,10 +25,8 @@ class LeakedFile(Enemy):
         EnemyLevel(58, 50, 0),
         EnemyLevel(75, 53, 0),
     )
-
     LEAKED_FILE_IMG: ClassVar[Path] = (
-        Path(__file__).resolve().parents[5]
-        / "asset_files" / "leakedfile" / "leaked_file.png"
+        project_root() / "asset_files" / "leakedfile" / "leaked_file.png"
     )
     SUPPORTS_DIRECTIONS = False
 

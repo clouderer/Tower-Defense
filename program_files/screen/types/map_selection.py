@@ -6,11 +6,12 @@ from typing import ClassVar
 
 import pygame
 
-from ..screen import Screen
-from ...maps.game_map import GameMap, NEON_GRID_MAP
-from ...ui.button import Button
-from ...ui.sprite import Sprite
-from .tutorial import Tutorial
+from program_files.maps.game_map import GameMap, NEON_GRID_MAP
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.screen import Screen
+from program_files.screen.types.tutorial import Tutorial
+from program_files.ui.button import Button
+from program_files.ui.sprite import Sprite
 
 
 class MapOption:
@@ -33,10 +34,10 @@ class MapOption:
 class MapSelection(Screen):
     """Display the available maps and open the selected map."""
 
-    MAP_OPT_ASSET_DIR: ClassVar[Path] = Path(__file__).resolve(
-    ).parents[3] / "asset_files" / "map_selection"
-    MAP_ASSET_DIR: ClassVar[Path] = Path(__file__).resolve(
-    ).parents[3] / "asset_files" / "maps"
+    MAP_OPT_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "map_selection"
+    )
+    MAP_ASSET_DIR: ClassVar[Path] = project_root() / "asset_files" / "maps"
 
     SELECT_MENU_IMG: ClassVar[pygame.image] = pygame.image.load(
         MAP_OPT_ASSET_DIR / "map_selection0.png")

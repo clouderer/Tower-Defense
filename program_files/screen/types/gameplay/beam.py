@@ -6,8 +6,11 @@ from typing import ClassVar
 
 import pygame
 
-from .enemy.enemy import Enemy
-from .projectile import Projectile, get_projectile_path
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.screen.types.gameplay.projectile import (
+    Projectile,
+    get_projectile_path,
+)
 
 
 class Beam:

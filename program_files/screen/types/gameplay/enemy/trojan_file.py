@@ -3,8 +3,9 @@
 from pathlib import Path
 from typing import ClassVar
 
-from .enemy import Enemy, EnemyLevel
-from .....ui.sprite import Sprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.enemy import Enemy, EnemyLevel
+from program_files.ui.sprite import Sprite
 
 
 class TrojanFile(Enemy):
@@ -29,7 +30,7 @@ class TrojanFile(Enemy):
     )
 
     TROJAN_ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[5] / "asset_files" / "trojan"
+        project_root() / "asset_files" / "trojan"
     )
     DIRECTION_SPRITES: ClassVar[dict[str, Path]] = {
         "up": TROJAN_ASSET_DIR / "trojan_up_spritesheet.png",

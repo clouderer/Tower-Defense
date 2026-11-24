@@ -3,8 +3,9 @@
 from pathlib import Path
 from typing import ClassVar
 
-from .enemy import Enemy, EnemyLevel
-from .....ui.sprite import Sprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.enemy import Enemy, EnemyLevel
+from program_files.ui.sprite import Sprite
 
 
 class Glitchworm(Enemy):
@@ -22,7 +23,7 @@ class Glitchworm(Enemy):
     )
 
     GLITCHWORM_ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[5] / "asset_files" / "worm"
+        project_root() / "asset_files" / "worm"
     )
 
     DIRECTION_SPRITES: ClassVar[dict[str, Path]] = {

@@ -6,16 +6,16 @@ from typing import ClassVar
 
 import pygame
 
-from ..screen import Screen
-from ...ui.button import Button
-from ...ui.sprite import Sprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.screen import Screen
+from program_files.ui.button import Button
+from program_files.ui.sprite import Sprite
 
 
 class MainMenu(Screen):
     """Display the play and settings buttons."""
 
-    MENU_ASSET_DIR: ClassVar[Path] = Path(__file__).resolve(
-    ).parents[3] / "asset_files" / "menu"
+    MENU_ASSET_DIR: ClassVar[Path] = project_root() / "asset_files" / "menu"
 
     MENU_IMG: ClassVar[pygame.image] = pygame.image.load(
         MENU_ASSET_DIR / "main_menu.png")

@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 from dataclasses import dataclass
-from pathlib import Path
 from typing import ClassVar
 
 import pygame
 
-from .audio import GameAudio
-from .screen.types.gameplay.gameplay import Gameplay
-from .screen.types.main_menu import MainMenu
-from .screen.types.map_selection import MapSelection
-from .screen.types.settings_menu import SettingsMenu
+from program_files.audio import GameAudio
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.gameplay import Gameplay
+from program_files.screen.types.main_menu import MainMenu
+from program_files.screen.types.map_selection import MapSelection
+from program_files.screen.types.settings_menu import SettingsMenu
 
 
 @dataclass
@@ -45,9 +45,13 @@ class App:
         self.volume = Volume()
         self.audio = GameAudio(self.volume.sfx_volume)
         music_path = (
-            Path(__file__).resolve().parent.parent
-            / 'asset_files' / 'sfx' / 'music' / '05_circuit_pulse.wav'
+            project_root()
+            / "asset_files"
+            / "sfx"
+            / "music"
+            / "05_circuit_pulse.wav"
         )
+
         pygame.mixer.music.load(str(music_path))
         pygame.mixer.music.set_volume(self.volume.music_volume)
         pygame.mixer.music.play(-1)

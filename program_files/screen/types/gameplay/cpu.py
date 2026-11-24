@@ -5,14 +5,15 @@ from typing import ClassVar
 
 import pygame
 
-from ....ui.sprite import Sprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.ui.sprite import Sprite
 
 
 class CPU(Sprite):
     """Flash red on a hit and turn grey as the player's health drops."""
 
     ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[4] / "asset_files" / "cpu"
+        project_root() / "asset_files" / "cpu"
     )
     RED_IMAGE: ClassVar[pygame.Surface] = pygame.image.load(
         ASSET_DIR / "cpu_red.png"

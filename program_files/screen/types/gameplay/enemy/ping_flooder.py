@@ -3,7 +3,12 @@
 from pathlib import Path
 from typing import ClassVar
 
-from .enemy import Enemy, EnemyLevel, EnemyImageSprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.enemy import (
+    Enemy,
+    EnemyImageSprite,
+    EnemyLevel,
+)
 
 
 class PingFlooder(Enemy):
@@ -23,7 +28,7 @@ class PingFlooder(Enemy):
     )
 
     PING_ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[5] / "asset_files" / "ping"
+        project_root() / "asset_files" / "ping"
     )
     DIRECTION_SPRITES: ClassVar[dict[str, Path]] = {
         "up": PING_ASSET_DIR / "ping_up.png",

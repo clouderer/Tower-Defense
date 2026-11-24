@@ -1,13 +1,13 @@
 """Provide the final boss and its temporary damage shield."""
 
-
 from pathlib import Path
 from typing import ClassVar
 
 import pygame
 
-from .enemy import Enemy, EnemyLevel
-from .....ui.sprite import Sprite
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.enemy import Enemy, EnemyLevel
+from program_files.ui.sprite import Sprite
 
 
 class KernelPanic(Enemy):
@@ -22,7 +22,7 @@ class KernelPanic(Enemy):
     SUPPORTS_DIRECTIONS: ClassVar[bool] = True
 
     BOSS_ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[5] / "asset_files" / "boss"
+        project_root() / "asset_files" / "boss"
     )
     DIRECTION_SPRITES: ClassVar[dict[str, Path]] = {
         "up": BOSS_ASSET_DIR / "up_sprite.png",

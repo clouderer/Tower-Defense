@@ -6,8 +6,9 @@ from typing import ClassVar
 
 import pygame
 
-from ..beam import Beam
-from .tower import Tower, TowerLevel
+from program_files.screen.types.gameplay.beam import Beam
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class ProxyBeam(Tower):
@@ -23,8 +24,9 @@ class ProxyBeam(Tower):
         TowerLevel(150, 49, 1300, None),
     )
 
-    PROXYBEAM_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[5] / "asset_files" / "proxybeam"
+    PROXYBEAM_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "proxybeam"
+    )
     EMITTER_SHEET: ClassVar[Path] = (
         PROXYBEAM_ASSET_DIR / "proxy_emitter_sheet.png"
     )

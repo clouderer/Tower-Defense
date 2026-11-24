@@ -5,7 +5,7 @@ from typing import ClassVar
 
 import pygame
 
-from .text_object import TextObject
+from program_files.ui.text_object import TextObject
 
 
 class VolumeSlider:

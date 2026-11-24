@@ -5,12 +5,15 @@ from typing import ClassVar
 
 import pygame
 
+from program_files.path_finder import get_project_root as project_root
+
 
 class TowerSlot:
     """Store a tower position and its placement and hover states."""
 
-    TOWER_SLOT_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[5] / "asset_files" / "tower"
+    TOWER_SLOT_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "tower"
+    )
 
     PAD_BLUE_IMG: ClassVar[pygame.Surface] = pygame.image.load(
         TOWER_SLOT_ASSET_DIR / "pad_b.png")

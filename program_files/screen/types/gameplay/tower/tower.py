@@ -7,11 +7,11 @@ from typing import ClassVar, Optional
 
 import pygame
 
-from ..enemy.enemy import Enemy
-from ..projectile import Projectile
-from ..tower_slot.tower_slot import TowerSlot
-from .....ui.sprite import Sprite
-from .....ui.text_object import TextObject
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.screen.types.gameplay.projectile import Projectile
+from program_files.screen.types.gameplay.tower_slot.tower_slot import TowerSlot
+from program_files.ui.sprite import Sprite
+from program_files.ui.text_object import TextObject
 
 
 @dataclass(frozen=True)

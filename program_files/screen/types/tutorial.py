@@ -8,18 +8,19 @@ from typing import ClassVar
 
 import pygame
 
-from ...maps.game_map import GameMap, NEON_GRID_MAP
-from ...ui.button import Button
-from ...ui.text_object import TextObject, get_font
-from .gameplay.enemy.glitchworm import Glitchworm
-from .gameplay.gameplay import EnemySpawn, Gameplay
+from program_files.maps.game_map import GameMap, NEON_GRID_MAP
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.enemy.glitchworm import Glitchworm
+from program_files.screen.types.gameplay.gameplay import EnemySpawn, Gameplay
+from program_files.ui.button import Button
+from program_files.ui.text_object import TextObject, get_font
 
 
 class Tutorial(Gameplay):
     """Keep the regular board with a local script and two waves."""
 
     ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[3] / "asset_files" / "tutorial"
+        project_root() / "asset_files" / "tutorial"
     )
     CAT_IMG = pygame.image.load(ASSET_DIR / "cat.png")
     BACK_LIT_IMG = pygame.image.load(ASSET_DIR / "back_lit.png")

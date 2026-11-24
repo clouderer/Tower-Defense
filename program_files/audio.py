@@ -5,13 +5,13 @@ from typing import ClassVar
 
 import pygame
 
+from program_files.path_finder import get_project_root as project_root
+
 
 class GameAudio:
     """Keep game sound effects and music ready to play."""
 
-    ASSET_DIR: ClassVar[Path] = (
-        Path(__file__).resolve().parents[1] / "asset_files" / "sfx"
-    )
+    ASSET_DIR: ClassVar[Path] = project_root() / "asset_files" / "sfx"
 
     SOUND_FILES: ClassVar[dict[str, tuple[str, float]]] = {
         "BIT_BLASTER": ("towers/bitblaster_pew.wav", 0.32),

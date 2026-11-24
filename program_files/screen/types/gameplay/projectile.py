@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pygame
 
-from .enemy.enemy import Enemy
-from ....ui.sprite import Sprite
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.ui.sprite import Sprite
 
 
 @dataclass(frozen=True)

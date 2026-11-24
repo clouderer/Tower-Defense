@@ -4,8 +4,10 @@ from pathlib import Path
 
 import pygame
 
+from program_files.path_finder import get_project_root as project_root
 
-MAP_ASSET_DIR = Path(__file__).resolve().parents[2] / "asset_files" / "maps"
+
+MAP_ASSET_DIR = project_root() / "asset_files" / "maps"
 
 
 class GameMap:

@@ -6,7 +6,8 @@ from typing import ClassVar
 
 import pygame
 
-from .tower import Tower, TowerLevel
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class FirewallPulse(Tower):
@@ -20,8 +21,9 @@ class FirewallPulse(Tower):
         TowerLevel(100, 13, 400, None),
     )
 
-    FIREWALL_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[5] / "asset_files" / "firewallpulse"
+    FIREWALL_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "firewallpulse"
+    )
     PROJECTILE_SHEET: ClassVar[Path] = (
         FIREWALL_ASSET_DIR / "firewall_projectile_sheet.png"
     )

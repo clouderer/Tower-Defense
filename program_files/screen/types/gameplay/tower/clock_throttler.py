@@ -7,9 +7,10 @@ from typing import ClassVar
 
 import pygame
 
-from ..enemy.enemy import Enemy
-from .....ui.sprite import Sprite
-from .tower import Tower, TowerLevel
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
+from program_files.ui.sprite import Sprite
 
 
 class ClockThrottler(Tower):
@@ -25,8 +26,9 @@ class ClockThrottler(Tower):
         TowerLevel(120, 4, 300, None),
     )
 
-    CLOCK_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[5] / "asset_files" / "clockthrottler"
+    CLOCK_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "clockthrottler"
+    )
     RANGE_SHEETS: ClassVar[tuple[Path, ...]] = (
         CLOCK_ASSET_DIR / "clock_throttler_level_1_90px_sheet.png",
         CLOCK_ASSET_DIR / "clock_throttler_level_2_105px_sheet.png",

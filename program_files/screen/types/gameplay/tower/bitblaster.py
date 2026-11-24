@@ -6,7 +6,8 @@ from typing import ClassVar
 
 import pygame
 
-from .tower import Tower, TowerLevel
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.types.gameplay.tower.tower import Tower, TowerLevel
 
 
 class BitBlaster(Tower):
@@ -19,8 +20,9 @@ class BitBlaster(Tower):
         TowerLevel(80, 5, 120, None),
     )
 
-    BITBLASTER_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[5] / "asset_files" / "bitblaster"
+    BITBLASTER_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "bitblaster"
+    )
     PROJECTILE_SHEET: ClassVar[Path] = (
         BITBLASTER_ASSET_DIR / "bitblaster_projectile_sheet.png"
     )

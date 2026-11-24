@@ -7,13 +7,15 @@ from typing import Optional, Union
 
 import pygame
 
+from program_files.path_finder import get_project_root as project_root
+
 ColorValue = Union[
     str, pygame.Color, tuple[int, int, int],
     tuple[int, int, int, int]
 ]
 
 PIXEL_FONT = str(
-    Path(__file__).resolve().parents[2]
+    project_root()
     / "asset_files"
     / "fonts"
     / "Silkscreen-Regular.ttf"

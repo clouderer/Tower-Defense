@@ -6,17 +6,19 @@ from typing import ClassVar
 
 import pygame
 
-from ..screen import Screen
-from ...ui.button import Button
-from ...ui.sprite import Sprite
-from ...ui.volume_slider import VolumeSlider
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.screen import Screen
+from program_files.ui.button import Button
+from program_files.ui.sprite import Sprite
+from program_files.ui.volume_slider import VolumeSlider
 
 
 class SettingsMenu(Screen):
     """Adjust music and tower sound volume from the settings screen."""
 
-    SETTINGS_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[3] / "asset_files" / "settings"
+    SETTINGS_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "settings"
+    )
 
     SETTINGS_IMG: ClassVar[pygame.Surface] = pygame.image.load(
         SETTINGS_ASSET_DIR / "settings.png")

@@ -7,21 +7,22 @@ from typing import ClassVar, Optional
 
 import pygame
 
-from ....maps.game_map import GameMap
-from ....ui.button import Button
-from ....ui.text_object import TextObject
-from ...screen import Screen
-from .cpu import CPU
-from .enemy.enemy import Enemy
-from .enemy.leaked_file import LeakedFile
-from .enemy.trojan_file import TrojanFile
-from .enemy.wave_config import get_wave_spawns
-from .tower.bitblaster import BitBlaster
-from .tower.clock_throttler import ClockThrottler
-from .tower.firewall_pulse import FirewallPulse
-from .tower.proxy_beam import ProxyBeam
-from .tower.tower import Tower
-from .tower_slot.tower_slot import TowerSlot
+from program_files.maps.game_map import GameMap
+from program_files.path_finder import get_project_root as project_root
+from program_files.screen.screen import Screen
+from program_files.screen.types.gameplay.cpu import CPU
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.screen.types.gameplay.enemy.leaked_file import LeakedFile
+from program_files.screen.types.gameplay.enemy.trojan_file import TrojanFile
+from program_files.screen.types.gameplay.enemy.wave_config import get_wave_spawns
+from program_files.screen.types.gameplay.tower.bitblaster import BitBlaster
+from program_files.screen.types.gameplay.tower.clock_throttler import ClockThrottler
+from program_files.screen.types.gameplay.tower.firewall_pulse import FirewallPulse
+from program_files.screen.types.gameplay.tower.proxy_beam import ProxyBeam
+from program_files.screen.types.gameplay.tower.tower import Tower
+from program_files.screen.types.gameplay.tower_slot.tower_slot import TowerSlot
+from program_files.ui.button import Button
+from program_files.ui.text_object import TextObject
 
 
 @dataclass
@@ -84,8 +85,9 @@ class Gameplay(Screen):
         (451, 301), (487, 301), (523, 301), (559, 301)
     ]
 
-    GAMEPLAY_ASSET_DIR: ClassVar[Path] = Path(
-        __file__).resolve().parents[4] / "asset_files" / "gameplay"
+    GAMEPLAY_ASSET_DIR: ClassVar[Path] = (
+        project_root() / "asset_files" / "gameplay"
+    )
 
     HEALTHBAR_IMG: ClassVar[pygame.Surface] = pygame.image.load(
         GAMEPLAY_ASSET_DIR / "healthbar.png")

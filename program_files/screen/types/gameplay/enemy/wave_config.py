@@ -1,11 +1,11 @@
 """Set up enemy groups and levels for each wave."""
 
-from .enemy import Enemy
-from .glitchworm import Glitchworm
-from .kernel_panic import KernelPanic
-from .ping_flooder import PingFlooder
-from .ransomware import Ransomware
-from .trojan_file import TrojanFile
+from program_files.screen.types.gameplay.enemy.enemy import Enemy
+from program_files.screen.types.gameplay.enemy.glitchworm import Glitchworm
+from program_files.screen.types.gameplay.enemy.kernel_panic import KernelPanic
+from program_files.screen.types.gameplay.enemy.ping_flooder import PingFlooder
+from program_files.screen.types.gameplay.enemy.ransomware import Ransomware
+from program_files.screen.types.gameplay.enemy.trojan_file import TrojanFile
 
 
 WAVES_PER_ENEMY_LEVEL = 3
