@@ -13,6 +13,7 @@ from program_files.screen.types.gameplay.projectile import (
 )
 
 
+# @generated fully ChatGPT 6.1 Sol: Beam Projectile
 class Beam:
     """Keep an animated emitter and hit effect joined by a laser."""
 
