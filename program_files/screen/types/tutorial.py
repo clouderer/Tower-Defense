@@ -16,6 +16,9 @@ from program_files.ui.button import Button
 from program_files.ui.text_object import TextObject, get_font
 
 
+# @generated fully ChatGPT 6.1 Sol: Create a tutorial from gameplay
+# showcasing all the button functions with predefined messages and steps
+
 class Tutorial(Gameplay):
     """Keep the regular board with a local script and two waves."""
 

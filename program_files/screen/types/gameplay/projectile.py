@@ -1,6 +1,6 @@
 """Aim projectiles and play their impact animations when they hit."""
 
-# @generated fully: Projectile aiming and impact logic
+# @generated fully ChatGPT 6.1 Sol: Projectile aiming and impact logic
 
 from dataclasses import dataclass
 from functools import lru_cache
@@ -61,6 +61,7 @@ class Projectile(Sprite):
         speed: float,
         columns: int = 8,
         fps: int = 30,
+        # Note: The Clock tower does not have a impact_sheet
         impact_sheet: Path | None = None,
         impact_columns: int = 6,
         impact_rows: int = 1,

@@ -8,6 +8,8 @@ import pygame
 from program_files.ui.text_object import TextObject
 
 
+# @generated fully ChatGPT 6.1 Sol: Volume for SFX and music
+
 class VolumeSlider:
     """Show a volume label, percentage, and draggable slider."""
 
